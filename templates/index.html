@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Connexion à la base{% endblock %}
+{% block subtitle %}Configuration de la connexion{% endblock %}
+{% block page_title %}Connexion à la base de données{% endblock %}
+{% block page_description %}
+Renseignez les informations nécessaires pour vous connecter à votre instance Odoo.
+{% endblock %}
+
+{% block content %}
+<div class="max-w-lg mx-auto">
+  {% if error %}
+    <div class="mb-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+      {{ error }}
+    </div>
+  {% endif %}
+
+  <form method="post" class="space-y-5">
+
+    <!-- Nom de la base de données -->
+    <div>
+      <label for="db_name" class="block text-sm font-medium text-slate-700 mb-1">
+        Nom de la base de données
+      </label>
+      <input
+        id="db_name"
+        name="database"
+        type="text"
+        placeholder="ex : odoo15"
+        class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+      />
+    </div>
+
+    <!-- Login -->
+    <div>
+      <label for="login" class="block text-sm font-medium text-slate-700 mb-1">
+        Login
+      </label>
+      <input
+        id="login"
+        name="username"
+        type="text"
+        placeholder="ex : admin"
+        class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+      />
+    </div>
+
+    <!-- Mot de passe -->
+    <div>
+      <label for="password" class="block text-sm font-medium text-slate-700 mb-1">
+        Mot de passe
+      </label>
+      <input
+        id="password"
+        name="password"
+        type="password"
+        placeholder="Mot de passe"
+        class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+      />
+    </div>
+
+    <div class="pt-2">
+      <button
+        type="submit"
+        class="w-full inline-flex items-center justify-center rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow hover:bg-blue-700 transition"
+      >
+        Se connecter
+      </button>
+    </div>
+
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}Liste des produits{% endblock %}
+{% block subtitle %}Catalogue Odoo{% endblock %}
+{% block page_title %}Liste des produits{% endblock %}
+{% block page_description %}
+Produits récupérés depuis votre instance Odoo (recherche + pagination).
+{% endblock %}
+
+{% block content %}
+<div class="space-y-4">
+
+  <!-- Barre de recherche -->
+  <form method="get" class="flex items-center gap-2 mb-2">
+    <input
+      type="text"
+      name="q"
+      placeholder="Rechercher un produit..."
+      value="{{ request.args.get('q', '') }}"
+      class="flex-1 rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+    />
+    <button
+      type="submit"
+      class="rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 transition"
+    >
+      Rechercher
+    </button>
+  </form>
+
+  {% if products and products|length > 0 %}
+    <div class="overflow-x-auto rounded-2xl border border-slate-200">
+      <table class="min-w-full divide-y divide-slate-200 text-sm">
+        <thead class="bg-slate-50">
+          <tr>
+            <th class="px-4 py-2 text-left font-semibold text-slate-700">ID</th>
+            <th class="px-4 py-2 text-left font-semibold text-slate-700">Nom</th>
+            <th class="px-4 py-2 text-right font-semibold text-slate-700">Prix</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100 bg-white">
+          {% for p in products %}
+          <tr class="hover:bg-slate-50">
+            <td class="px-4 py-2 text-slate-500">{{ p.id }}</td>
+            <td class="px-4 py-2 text-slate-800">{{ p.name }}</td>
+            <td class="px-4 py-2 text-right text-slate-800">
+              {{ "%.2f"|format(p.list_price|default(0)) }} €
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 🔽 Barre de pagination -->
+    <div class="flex items-center justify-between mt-4 text-sm">
+      <div class="text-slate-500">
+        Page {{ page }} / {{ total_pages }}
+      </div>
+
+      <div class="flex gap-2">
+        {% if has_prev %}
+          <a
+            href="{{ url_for('connect.liste_produits', page=page-1, q=request.args.get('q', '')) }}"
+            class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50"
+          >
+            Précédent
+          </a>
+        {% else %}
+          <span class="px-3 py-1.5 rounded-lg border border-slate-100 bg-slate-50 text-slate-400 cursor-not-allowed">
+            Précédent
+          </span>
+        {% endif %}
+
+        {% if has_next %}
+          <a
+            href="{{ url_for('connect.liste_produits', page=page+1, q=request.args.get('q', '')) }}"
+            class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50"
+          >
+            Suivant
+          </a>
+        {% else %}
+          <span class="px-3 py-1.5 rounded-lg border border-slate-100 bg-slate-50 text-slate-400 cursor-not-allowed">
+            Suivant
+          </span>
+        {% endif %}
+      </div>
+    </div>
+
+  {% else %}
+    <p class="text-sm text-slate-500">
+      Aucun produit à afficher pour le moment.
+    </p>
+  {% endif %}
+</div>
+{% endblock %}

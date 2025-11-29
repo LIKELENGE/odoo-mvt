@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>{% block title %}Application Web{% endblock %}</title>
+
+  <!-- Tailwind CSS (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 min-h-screen flex flex-col">
+
+  <!-- Barre du haut -->
+  <header class="bg-white shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+      <!-- Logo + titre -->
+      <div class="flex items-center gap-2">
+        <div class="h-8 w-8 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs font-bold">
+          APP
+        </div>
+        <div>
+          <h1 class="text-sm font-semibold text-slate-800">
+            Application Web
+          </h1>
+          <p class="text-xs text-slate-500">
+            {% block subtitle %}Sous-titre de la page{% endblock %}
+          </p>
+        </div>
+      </div>
+
+      <!-- Navbar -->
+      <nav class="hidden sm:flex items-center gap-4 text-xs text-slate-600">
+        {% if current_user.is_authenticated %}
+          <!-- Accueil -->
+          <a href="{{ url_for('connect.accueil') }}" class="hover:text-slate-900">
+            Accueil
+          </a>
+          <!-- Commandes -->
+          <a href="{{ url_for('connect.liste_commandes', page=1) }}" class="hover:text-slate-900">
+            Commandes
+          </a>
+          <!-- Produits -->
+          <a href="{{ url_for('connect.liste_produits', page=1) }}" class="hover:text-slate-900">
+            Produits
+          </a>
+          <!-- Nouvelle commande -->
+          <a href="{{ url_for('connect.creer_commande') }}" class="hover:text-slate-900">
+            Nouvelle commande
+          </a>
+          <!-- Déconnexion -->
+          <a href="{{ url_for('connect.deconnexion') }}" class="hover:text-red-700 text-red-500">
+            Déconnexion
+          </a>
+        {% else %}
+          <!-- Quand pas connecté : lien vers la page de connexion -->
+          <a href="{{ url_for('connect.index') }}" class="hover:text-slate-900">
+            Connexion
+          </a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <!-- Contenu principal -->
+  <main class="flex-1">
+    <div class="max-w-6xl mx-auto px-4 py-8">
+      <div class="mb-6">
+        <h2 class="text-2xl font-semibold text-slate-800">
+          {% block page_title %}Titre de la page{% endblock %}
+        </h2>
+        <p class="text-sm text-slate-500 mt-1">
+          {% block page_description %}Description ou instructions de la page.{% endblock %}
+        </p>
+      </div>
+
+      <section class="bg-white rounded-2xl shadow p-6">
+        {% block content %}
+        {% endblock %}
+      </section>
+    </div>
+  </main>
+
+  <!-- Pied de page -->
+  <footer class="bg-white border-t border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <p class="text-xs text-slate-500">
+        &copy; {{ current_year|default('2025') }} – Application Web pédagogique
+      </p>
+      <p class="text-xs text-slate-400">
+        Base : <code>base.html</code>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

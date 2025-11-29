@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Accueil{% endblock %}
+{% block subtitle %}Bienvenue dans l'application{% endblock %}
+{% block page_title %}Bienvenue{% endblock %}
+{% block page_description %}
+Vous êtes connecté à votre instance Odoo.
+{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+
+  <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+    <h3 class="text-sm font-semibold text-slate-800">
+      Bonjour{% if current_user.is_authenticated %}, {{ current_user.username }}{% endif %} 👋
+    </h3>
+    <p class="text-sm text-slate-600 mt-1">
+      Vous êtes maintenant authentifié. Vous pouvez poursuivre avec les différentes fonctionnalités
+      de l'application (création de commande, consultation des produits, etc.).
+    </p>
+  </div>
+
+  <div class="grid gap-4 sm:grid-cols-3">
+    <!-- Lien vers la création de commande -->
+    <a
+      href="{{ url_for('connect.creer_commande') }}"
+      class="block rounded-2xl border border-slate-200 bg-white p-4 hover:shadow-md transition"
+    >
+      <h4 class="text-sm font-semibold text-slate-800">Créer une commande</h4>
+      <p class="text-xs text-slate-500 mt-1">
+        Accéder à l’écran de création d’une commande à partir des produits Odoo.
+      </p>
+    </a>
+
+    <!-- Lien vers la liste des produits -->
+    <a
+      href="{{ url_for('connect.liste_produits', page=1) }}"
+      class="block rounded-2xl border border-slate-200 bg-white p-4 hover:shadow-md transition"
+    >
+      <h4 class="text-sm font-semibold text-slate-800">Consulter les produits</h4>
+      <p class="text-xs text-slate-500 mt-1">
+        Visualiser la liste des produits récupérés via <code>search_read</code>.
+      </p>
+    </a>
+
+    <!-- Lien vers la liste des commandes -->
+    <a
+      href="{{ url_for('connect.liste_commandes', page=1) }}"
+      class="block rounded-2xl border border-slate-200 bg-white p-4 hover:shadow-md transition"
+    >
+      <h4 class="text-sm font-semibold text-slate-800">Consulter les commandes</h4>
+      <p class="text-xs text-slate-500 mt-1">
+        Voir les commandes enregistrées dans votre instance Odoo.
+      </p>
+    </a>
+  </div>
+
+</div>
+{% endblock %}
