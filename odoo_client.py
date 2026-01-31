@@ -201,29 +201,70 @@ def create_order(db, uid, session_id, product_id, quantity):
 
 
 def search_orders_paginated(db, uid, session_id, limit, offset):
-    """
-    Retourne (records, total) pour les commandes clients (sale.order), avec pagination.
-    """
-    domain = []  # toutes les commandes
+    domain = []
 
     total = _call_kw(
-        model=ORDER_MODEL,
+        model="sale.order",
         method="search_count",
         args=[domain],
-        kwargs={},
         session_id=session_id
     )
 
-    # Pour sale.order, on récupère par exemple :
-    # - name         : référence
-    # - partner_id   : client (Many2one)
-    # - amount_total : montant total
-    records = _call_kw(
-        model=ORDER_MODEL,
+    orders = _call_kw(
+        model="sale.order",
         method="search_read",
-        args=[domain, ["name", "partner_id", "amount_total"]],
+        args=[domain, [
+            "name",
+            "partner_id",
+            "amount_total",
+            "order_line",
+            "state"
+        ]],
         kwargs={"limit": limit, "offset": offset},
         session_id=session_id
     )
 
-    return records, total
+    # récupérer toutes les lignes
+    order_line_ids = []
+    for o in orders:
+        order_line_ids.extend(o["order_line"])
+
+    lines = []
+    if order_line_ids:
+        lines = _call_kw(
+            model="sale.order.line",
+            method="read",
+            args=[order_line_ids, [
+                "order_id",
+                "product_id",
+                "name",
+                "product_uom_qty",
+                "price_unit",
+                "price_subtotal"
+            ]],
+            session_id=session_id
+        )
+
+    # assembler commandes + lignes
+    result = []
+    for o in orders:
+        result.append({
+            "id": o["id"],
+            "name": o["name"],
+            "client": o["partner_id"][1] if o["partner_id"] else "",
+            "total": o["amount_total"],
+            "state": o["state"],  
+            "lines": [
+                {
+                    "product": l["product_id"][1] if l["product_id"] else "",
+                    "name": l["name"],
+                    "qty": l["product_uom_qty"],
+                    "price": l["price_unit"],
+                    "subtotal": l["price_subtotal"],
+                }
+                for l in lines
+                if l["order_id"][0] == o["id"]
+            ]
+        })
+
+    return result, total

@@ -4,7 +4,7 @@ from models import User
 from views import bp as connect_bp
 
 app = Flask(__name__)
-app.secret_key = "change-moi"
+app.secret_key = "SesameOuvresToi"
 
 login_manager = LoginManager(app)
 login_manager.login_view = "connect.index"

@@ -132,11 +132,11 @@ def creer_commande():
     session_id = session.get('odoo_session_id')
 
     if request.method == 'GET':
-        # Charger les produits pour le select
+
         products = get_products_for_order(db=db, uid=uid, session_id=session_id)
         return render_template('commande_nouvelle.html', products=products)
 
-    # POST : récupération des données du formulaire
+
     product_id = request.form.get('product_id')
     quantity_raw = request.form.get('quantity')
 
@@ -205,7 +205,7 @@ def liste_commandes():
 @login_required
 def deconnexion():
     logout_user()
-    # Optionnel : vider aussi les infos Odoo de la session
+    
     session.pop('odoo_db', None)
     session.pop('odoo_uid', None)
     session.pop('odoo_session_id', None)
